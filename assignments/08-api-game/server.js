@@ -21,7 +21,13 @@ await client.connect();
 // ref to database and collection
 // instantiate a mongo client, tell it to connect
 let database = client.db("gameDB");
+
+//saves card info to mongo
 let cards = database.collection("cards");
+
+//saves best streaks to mongo
+let scores = database.collection("scores");
+
 
 
 // endpoint to shuffle a new deck 
@@ -93,7 +99,7 @@ app.post("/gameOver", async (req, res) => {
     };
 
     // insertOne waits for Atlas to save the document
-    let result = await cards.insertOne(document);
+    let result = await scores.insertOne(document);
 
     res.json({
         best_streak: best_streak,
@@ -103,6 +109,23 @@ app.post("/gameOver", async (req, res) => {
 
 
 
-})
+}); 
+
+app.get("/bestStreaks", async (req, res) => {
+        console.log("best guessing streak requested"); 
+
+        //retrieve top 3 scores from mongoDB
+        let all_streaks_copy = await scores.find()
+            .sort({ best_streak: -1 })
+            .limit(3)
+            .toArray();
+
+
+        // make json object
+        res.json({
+            top_streaks: all_streaks_copy
+        }); 
+        
+}); 
 
 app.listen(3000); 

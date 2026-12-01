@@ -116,9 +116,7 @@ let gameOverButton = document.querySelector("#gameOverButton");
 gameOverButton.addEventListener("click", async (e) => {
 
     all_streaks.push(streak);
-    
-    //clear  streak history 
-    all_streaks = []
+
 
     // POST instead of get method 
     let response = await fetch("/gameOver", {
@@ -136,7 +134,24 @@ gameOverButton.addEventListener("click", async (e) => {
 
     let data = await response.json();
 
-    console.log(data);
+    console.log("game over data:" + JSON.stringify(data));
+
+    // //clear  streak history 
+    // all_streaks = []
+
+});
+
+let getbestStreaks = document.querySelector("#getBestStreaks");
+
+getbestStreaks.addEventListener("click", async (e) => {
+
+    //request from our server endpoint bestStreaks
+    let response = await fetch("/bestStreaks");
+
+    let data = await response.json();
+
+    //display to user on web browser 
+    document.querySelector("#bestStreaks").innerHTML = JSON.stringify(data.top_streaks);
 
 });
 
