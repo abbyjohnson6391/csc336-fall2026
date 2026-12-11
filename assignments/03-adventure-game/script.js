@@ -175,6 +175,7 @@ function makeArray(array){
    newWorldButton.addEventListener("click", function() {
 
         array.push(userNew.value); 
+        console.log(array)
 
         let newListItem = document.createElement("li");
         newListItem.innerHTML = userNew.value;

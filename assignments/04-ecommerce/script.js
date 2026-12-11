@@ -66,6 +66,7 @@ allCrafts.push(craftStore.ruler);
 function render(x){
 
     let cartDiv = document.querySelector("#cart")
+    // add to css family: display
     cartDiv.classList.add("display"); 
 
     // craft cards inside container

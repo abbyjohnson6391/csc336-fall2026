@@ -4,25 +4,17 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
-//this is the front end
-
 function App() {
   const [count, setCount] = useState(0)
 
-  async function buttonClick(e){
-    let response = await fetch("/fetch")
-    let c = await response.json()
-    setCount(c+1); 
-  }
-
   return (
-    <>
-    
-      <ul>
-        <li>potato</li>
-      </ul>
-    </>
-  )
+    <div>
+      <h1>Hello from React!</h1>
+      <p>This page was built by Vite.</p>
+    </div>
+  );
+
+  
 }
 
 export default App

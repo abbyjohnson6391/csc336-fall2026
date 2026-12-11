@@ -10,7 +10,7 @@ async function getFilms () {
     // for each element of array, console print title and tomato score
     for (x of json){
         console.log(x.title);
-        console.log(x.release_date);
+        console.log(x.rt_score);
     }
     
     // otherwise we can't work with the data
