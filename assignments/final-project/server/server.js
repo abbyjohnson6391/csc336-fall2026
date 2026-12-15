@@ -117,9 +117,15 @@ app.get("/getBestDefender", async(req,res) =>{
 
 const port = 3000;
 
+app.get("/{*splat}", (req, res) => {
+    res.sendFile("index.html", { root: "public" });
+});
+
+
 app.listen(port, () => {
     //safery check that port starts 
     console.log(`Server listening on port ${port}`);
 });
+
 
 

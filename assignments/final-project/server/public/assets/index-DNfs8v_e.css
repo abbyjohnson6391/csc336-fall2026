@@ -1,0 +1,1 @@
+:root{font-family:Trebuchet MS,sans-serif}.container{grid-template-columns:1fr 1fr;gap:20px;display:grid}body{font-family:Trebuchet MS,sans-serif}p{background-color:#be9acc;padding:8px}button{background-color:#7abfea;border:#000;border-radius:6px;padding:2px}#divWithButtons{background-color:#cfb4c2;border:6px;padding:6px}img{border-radius:70%;width:150px;height:150px}
