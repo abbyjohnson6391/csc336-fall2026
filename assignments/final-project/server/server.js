@@ -113,9 +113,7 @@ app.get("/getBestDefender", async(req,res) =>{
 }});
 
 //sends react to browser when render url visited
-app.get("/{*splat}", (req, res) => {
-    res.sendFile("index.html", { root: "public" });
-});
+
 
 const port = 3000;
 
