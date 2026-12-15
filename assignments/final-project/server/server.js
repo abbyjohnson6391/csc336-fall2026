@@ -6,8 +6,7 @@ import express from "express";
 
 import cors from 'cors';
 
-import path from "path";
-import { fileURLToPath } from "url";
+
 
 //express object
 const app = express();
@@ -113,6 +112,11 @@ app.get("/getBestDefender", async(req,res) =>{
     console.log("finished api call for best def");
 }});
 
+//sends react to browser when render url visited
+app.get("/{*splat}", (req, res) => {
+    res.sendFile("index.html", { root: "public" });
+});
+
 const port = 3000;
 
 app.listen(port, () => {
@@ -120,11 +124,4 @@ app.listen(port, () => {
     console.log(`Server listening on port ${port}`);
 });
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
-app.use(express.static(path.join(__dirname, "../client/dist")));
-
-app.get("/{*splat}", (req, res) => {
-    res.sendFile(path.join(__dirname, "../client/dist/index.html"));
-});
