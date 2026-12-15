@@ -282,7 +282,6 @@ selectCategory.addEventListener("change", e=>{
 
 
 
-// CATEGORY FILTER CODE 
 
 
 

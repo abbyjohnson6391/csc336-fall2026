@@ -1,0 +1,43 @@
+:root{
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* equal columns */
+  gap: 20px;
+}
+
+body {
+  font-family: "Trebuchet MS", sans-serif;
+ 
+}
+
+p {
+  background-color: rgb(190, 154, 204);
+   padding: 8px;
+}
+
+button {
+    background-color: rgb(122, 191, 234) ;
+    padding: 2px;
+    border: black; 
+    border-radius: 6px;
+
+   
+}
+
+#divWithButtons{
+  background-color: rgb(207, 180, 194); 
+  border: 6px;
+  padding: 6px;
+
+}
+
+img{
+  border-radius: 70%;
+  width: 150px;
+  height: 150px;
+  
+}
+

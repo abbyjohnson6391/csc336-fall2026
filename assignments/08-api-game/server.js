@@ -93,7 +93,7 @@ app.post("/gameOver", async (req, res) => {
     //now find best streak 
     let best_streak = Math.max(...all_streaks);
 
-    // store best streak in document
+    // store best streak in object called document 
     let document = {
         best_streak: best_streak
     };

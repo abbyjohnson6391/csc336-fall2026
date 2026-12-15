@@ -151,7 +151,7 @@ visualizeRoom(rooms["rainForest"])
 
 function makeArray(array){
 
-   
+  //makes input and list 
     
     // sentence to inform user
     let newSentence = document.createElement("p");
@@ -174,12 +174,15 @@ function makeArray(array){
 
    newWorldButton.addEventListener("click", function() {
 
+    // now for every click, makes list item
+
         array.push(userNew.value); 
         console.log(array)
 
         let newListItem = document.createElement("li");
         newListItem.innerHTML = userNew.value;
         newList.append(newListItem);
+        // clears input space
         userNew.value = "";
 
 })
