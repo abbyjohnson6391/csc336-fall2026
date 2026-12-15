@@ -6,6 +6,9 @@ import express from "express";
 
 import cors from 'cors';
 
+import path from "path";
+import { fileURLToPath } from "url";
+
 //express object
 const app = express();
 
@@ -115,4 +118,13 @@ const port = 3000;
 app.listen(port, () => {
     //safery check that port starts 
     console.log(`Server listening on port ${port}`);
+});
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.use(express.static(path.join(__dirname, "../client/dist")));
+
+app.get("/{*splat}", (req, res) => {
+    res.sendFile(path.join(__dirname, "../client/dist/index.html"));
 });
