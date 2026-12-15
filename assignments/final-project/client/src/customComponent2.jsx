@@ -19,15 +19,20 @@ function SaveRoster({endpoint, data, func}) {
         body: JSON.stringify(data)
     });
 
+        let data = await response.json();
+
+
     // const result = await response.json();
     // console.log(result);
 
    
-
+    //wait for save to finsih
     const result = await response.json();
 
     //call func so i can use it later
-    func();
+    //only fun function when save has finished so get best 
+    // defender actually grabs most recent best def
+    await func();
 
 
     }
